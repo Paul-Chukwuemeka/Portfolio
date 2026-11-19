@@ -1,59 +1,126 @@
 import { expect, test } from '@playwright/test';
 
+const widths = [375, 768, 1280, 1920];
+
 test('no horizontal scroll at four widths', async ({ page }) => {
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    const overflows = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth + 1,
-    );
-    expect(overflows, `overflow at ${width}px`).toBe(false);
+    for (const path of ['/', '/resume']) {
+      await page.goto(path);
+      const overflows = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(overflows, `overflow at ${width}px on ${path}`).toBe(false);
+    }
   }
 });
 
-test('keeps the reading column at the left edge on wide screens', async ({ page }) => {
+test('centers one readable container at wide widths', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const left = await page
-    .locator('.intro p')
-    .first()
-    .evaluate((element) => element.getBoundingClientRect().left);
-  expect(left).toBeLessThan(60);
+  const boxes = await page.evaluate(() => {
+    const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    return {
+      header: box('.site-header'),
+      main: box('main'),
+      footer: box('.site-footer'),
+    };
+  });
+  for (const [name, rect] of Object.entries(boxes)) {
+    expect(rect.width, name).toBeLessThanOrEqual(801);
+    expect(rect.width, name).toBeGreaterThan(750);
+    expect(rect.left, name).toBeGreaterThan(250);
+  }
 });
 
-test('puts the header links on one row on wide screens', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('uses readable type sizes', async ({ page }) => {
+  await page.goto('/');
+  const sizes = await page.evaluate(() => {
+    const size = (selector: string) =>
+      parseFloat(getComputedStyle(document.querySelector(selector)!).fontSize);
+    return {
+      body: size('body'),
+      label: size('.section-label'),
+      title: size('.project-title h3'),
+      description: size('.project-body > p'),
+      tag: size('.project-stack'),
+      dates: size('.entry-dates'),
+    };
+  });
+  expect(sizes.body).toBeGreaterThanOrEqual(15);
+  expect(sizes.label).toBeGreaterThanOrEqual(12);
+  expect(sizes.title).toBeGreaterThanOrEqual(16);
+  expect(sizes.description).toBeGreaterThanOrEqual(14);
+  expect(sizes.tag).toBeGreaterThanOrEqual(12);
+  expect(sizes.dates).toBeGreaterThanOrEqual(12);
+});
+
+test('shows the availability pill and a clear row affordance', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.status-pill')).toBeVisible();
+  const row = page.locator('summary').first();
+  const height = await row.evaluate((element) => element.getBoundingClientRect().height);
+  expect(height).toBeGreaterThanOrEqual(56);
+  expect(await page.locator('.project-marker').first().textContent()).toMatch(/[→↗]/);
+});
+
+test('keeps the header nav on one row', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const tops = await page
-    .locator('.site-header nav a, .site-header .contact-links a')
+    .locator('.site-header nav a')
     .evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
 });
 
-test('uses the full viewport width on wide screens', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('lays out skills in two columns on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  const widths = await page.evaluate(() => ({
-    header: document.querySelector('.site-header')!.getBoundingClientRect().width,
-    intro: document.querySelector('.intro')!.getBoundingClientRect().width,
-    footer: document.querySelector('.site-footer')!.getBoundingClientRect().width,
-  }));
-  expect(widths.header).toBeGreaterThan(1300);
-  expect(widths.intro).toBeGreaterThan(1300);
-  expect(widths.footer).toBeGreaterThan(1300);
+  const columns = await page.evaluate(() => {
+    const label = document.querySelector('.skills dt')!.getBoundingClientRect();
+    const values = document.querySelector('.skills dd')!.getBoundingClientRect();
+    return { labelLeft: label.left, valuesLeft: values.left, labelTop: label.top, valuesTop: values.top };
+  });
+  expect(columns.valuesLeft).toBeGreaterThan(columns.labelLeft + 40);
+  expect(Math.abs(columns.valuesTop - columns.labelTop)).toBeLessThan(8);
+});
+
+test('uses the dark palette when the OS asks for it', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(background).not.toBe('rgb(250, 250, 245)');
+});
+
+test('honours reduced motion settings', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const duration = await page.evaluate(
+    () => getComputedStyle(document.querySelector('summary')!).transitionDuration,
+  );
+  expect(duration).toBe('0s');
+});
+
+test('makes email the primary contact action', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.contact-links a.primary-link')).toHaveAttribute(
+    'href',
+    'mailto:paulchukwuemeka22@gmail.com',
+  );
 });
 
 test('six project rows are present and closed', async ({ page }) => {
   await page.goto('/');
   const details = page.locator('details');
   await expect(details).toHaveCount(6);
-  expect(await details.evaluateAll((rows) => rows.some((row) => (row as HTMLDetailsElement).open))).toBe(false);
+  expect(
+    await details.evaluateAll((rows) => rows.some((row) => (row as HTMLDetailsElement).open)),
+  ).toBe(false);
 });
 
 test('a project row opens with the keyboard', async ({ page }) => {
   await page.goto('/');
-  const summary = page.locator('summary').first();
-  await summary.focus();
+  await page.locator('summary').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('details').first()).toHaveAttribute('open', '');
 });

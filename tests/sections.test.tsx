@@ -58,6 +58,17 @@ describe('contact', () => {
     expect(html).toContain('mailto:paulchukwuemeka22@gmail.com');
     expect(html).toContain('https://github.com/Paul-Chukwuemeka');
     expect(html).toContain('href="/resume"');
+    expect(html).toContain('class="primary-link"');
+    expect(html).toContain('class="contact-line"');
+  });
+
+  it('marks the GitHub link as external', () => {
+    const anchor = html.match(
+      /<a[^>]*href="https:\/\/github\.com\/Paul-Chukwuemeka"[\s\S]*?<\/a>/,
+    )?.[0];
+    expect(anchor).toContain('target="_blank"');
+    expect(anchor).toContain('rel="noreferrer"');
+    expect(anchor).toContain('(opens in a new tab)');
   });
 });
 

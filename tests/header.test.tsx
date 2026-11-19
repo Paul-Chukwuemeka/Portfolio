@@ -13,27 +13,16 @@ describe('header', () => {
     expect(html).toContain('Open to mobile and web roles.');
   });
 
-  it('offers email, GitHub and resume', () => {
-    expect(html).toContain('mailto:paulchukwuemeka22@gmail.com');
-    expect(html).toContain('https://github.com/Paul-Chukwuemeka');
-    expect(html).toContain('href="/resume"');
+  it('shows the role and the availability pill', () => {
+    expect(html).toContain('class="header-role"');
+    expect(html).toContain('class="status-pill"');
+    expect(html).toContain('<span class="status-dot" aria-hidden="true"></span>');
   });
 
   it('offers jump links to each section', () => {
     for (const target of ['#work', '#skills', '#experience', '#contact']) {
       expect(html).toContain(`href="${target}"`);
     }
-  });
-
-  it('marks the GitHub link as external', () => {
-    const anchor = html.match(
-      /<a[^>]*href="https:\/\/github\.com\/Paul-Chukwuemeka"[\s\S]*?<\/a>/,
-    )?.[0];
-    expect(anchor).toBeDefined();
-    expect(anchor).toContain('target="_blank"');
-    expect(anchor).toContain('rel="noreferrer"');
-    expect(anchor).toContain('aria-hidden="true"');
-    expect(anchor).toContain('(opens in a new tab)');
   });
 });
 

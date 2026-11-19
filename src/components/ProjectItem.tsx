@@ -16,7 +16,7 @@ export default function ProjectItem({ project, index }: ProjectItemProps) {
           <span className="project-tagline">{project.tagline}</span>
         </span>
         <span className="project-stack">{project.stackTag}</span>
-        <span className="project-marker" aria-hidden="true" />
+        <span className="project-marker" aria-hidden="true">→</span>
       </summary>
       <div className="project-body">
         <p>{project.summary}</p>

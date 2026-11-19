@@ -47,10 +47,16 @@ change.
 
 ## Design rules
 
-- Monospace system font, off-white paper and ink text. No accent colour.
-- No images, no web fonts, no animation and no client-side state library.
+- Monospace system font, warm off-white paper, dark ink and one green accent.
+  Dark mode follows the operating system setting.
+- Header, main and footer share a centered 800px container with 24px side
+  padding, 16px on small screens.
+- Body text is 16px with a 1.65 line height. Section labels never fall below
+  12px, and project rows are at least 56px tall.
+- No images, no web fonts and no client-side state library. Hover transitions
+  are disabled when the OS asks for reduced motion.
 - Project rows use native `details` and `summary`, so they work by keyboard.
-- Content spans the full viewport width with side padding and wraps at 320px wide.
+  The arrow and hover tint make the rows look interactive.
 
 ## Deploy to Vercel
 
