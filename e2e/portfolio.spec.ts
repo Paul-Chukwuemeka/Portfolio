@@ -21,6 +21,15 @@ test('keeps the reading column at the left edge on wide screens', async ({ page 
   expect(left).toBeLessThan(60);
 });
 
+test('puts the header links on one row on wide screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const tops = await page
+    .locator('.site-header nav a, .site-header .contact-links a')
+    .evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+});
+
 test('uses the full viewport width on wide screens', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
