@@ -464,6 +464,10 @@ a:visited {
   margin: 32px 0;
 }
 
+.resume-download {
+  margin-left: 12px;
+}
+
 .resume-head h1 {
   margin: 0;
   font-size: 40px;

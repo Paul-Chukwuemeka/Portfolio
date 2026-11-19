@@ -145,6 +145,14 @@ test('each page has one main heading', async ({ page }) => {
   }
 });
 
+test('serves a downloadable resume PDF', async ({ page }) => {
+  await page.goto('/resume');
+  await expect(page.locator('a[download][href$=".pdf"]')).toHaveCount(1);
+  const response = await page.request.get('/paul-chukwuemeka-resume.pdf');
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('application/pdf');
+});
+
 test('the resume has no accordion', async ({ page }) => {
   await page.goto('/resume');
   await expect(page.locator('details')).toHaveCount(0);

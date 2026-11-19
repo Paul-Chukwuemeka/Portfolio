@@ -35,4 +35,10 @@ describe('resume page', () => {
     expect(html).toContain('class="no-print" href="/"');
     expect(html).toContain('Back to portfolio');
   });
+
+  it('offers the PDF as a download', () => {
+    expect(html).toContain('href="/paul-chukwuemeka-resume.pdf"');
+    expect(html).toContain('download=""');
+    expect(html).toContain('Download resume (PDF)');
+  });
 });

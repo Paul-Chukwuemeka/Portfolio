@@ -10,6 +10,13 @@ export default function ResumePage() {
       <a className="no-print" href="/">
         Back to portfolio
       </a>
+      <a
+        className="primary-link no-print resume-download"
+        href="/paul-chukwuemeka-resume.pdf"
+        download
+      >
+        Download resume (PDF)
+      </a>
 
       <header className="resume-head">
         <h1>{site.name}</h1>
