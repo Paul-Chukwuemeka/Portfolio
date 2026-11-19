@@ -7,8 +7,8 @@ type SectionLabelProps = {
 
 export default function SectionLabel({ index, children }: SectionLabelProps) {
   return (
-    <p className="section-label">
+    <h2 className="section-label">
       {index} / {children}
-    </p>
+    </h2>
   );
 }
