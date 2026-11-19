@@ -57,6 +57,81 @@ a:visited {
   outline-offset: 3px;
 }
 
+.loading-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: opacity 360ms ease;
+}
+
+.loading-screen--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-screen__content {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.loading-screen__name-wrap {
+  position: relative;
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.loading-screen__name {
+  margin: 0;
+  font-size: clamp(1.65rem, 7.5vw, 4.0rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.loading-screen__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  animation: loading-reveal 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.loading-screen__line {
+  position: absolute;
+  top: -18%;
+  bottom: -18%;
+  left: 0;
+  width: 100%;
+  border-left: 5px solid var(--color-accent);
+  animation: loading-line 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes loading-reveal {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 103%);
+  }
+}
+
+@keyframes loading-line {
+  from {
+    transform: translateX(0) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(103%) skewX(-20deg);
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -279,6 +354,10 @@ a:visited {
   min-width: 0;
 }
 
+.project[open] .project-marker {
+  transform: rotate(90deg);
+}
+
 .project-title h3 {
   margin: 0;
   font-size: 18px;
@@ -311,10 +390,20 @@ a:visited {
   transform: translateX(4px);
 }
 
+.project[open] summary:hover .project-marker {
+  transform: rotate(90deg) translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project summary,
-  .project-marker {
+  .project-marker,
+  .loading-screen {
     transition: none;
+  }
+
+  .loading-screen__veil,
+  .loading-screen__line {
+    display: none;
   }
 }
 
@@ -357,10 +446,6 @@ a:visited {
 
 .project-links a {
   overflow-wrap: anywhere;
-}
-
-.project-links:empty {
-  display: none;
 }
 
 .experience {

@@ -34,7 +34,6 @@ export const site: Site = {
   availability: 'Open to mobile and web roles.',
   intro: [
     'I build mobile and web products end to end: Flutter and React Native apps, and the Next.js services and admin tools behind them.',
-    'I care about work that ships, stays fast on a slow connection, and holds up when real people use it.',
   ],
   skillGroups: [
     {

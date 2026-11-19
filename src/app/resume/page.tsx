@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
 import { projects } from '../../content/projects';
 import { site } from '../../content/site';
+import ExternalLink from '../../components/ExternalLink';
 
 const featuredSlugs = new Set(['burrow', 'dropcard', 'fixxir']);
 const featuredProjects = projects.filter((project) => featuredSlugs.has(project.slug));
+
+export const metadata: Metadata = {
+  title: 'Resume · Paul Chukwuemeka',
+  description: 'Resume for Paul Chukwuemeka, a mobile and web engineer in Lagos.',
+};
 
 export default function ResumePage() {
   return (
@@ -24,7 +31,8 @@ export default function ResumePage() {
           {site.role} · {site.location}
         </p>
         <p>
-          <a href={`mailto:${site.email}`}>{site.email}</a> · {site.github}
+          <a href={`mailto:${site.email}`}>{site.email}</a> ·{' '}
+          <ExternalLink href={site.github}>GitHub</ExternalLink>
         </p>
       </header>
 

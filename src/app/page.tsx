@@ -22,7 +22,7 @@ export default function Home() {
         </div>
 
         <section className="section" id="work">
-          <SectionLabel index="01">Selected work</SectionLabel>
+          <SectionLabel index="01">Works</SectionLabel>
           <ProjectList />
         </section>
 

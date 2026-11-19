@@ -11,10 +11,10 @@ export default function ProjectItem({ project, index }: ProjectItemProps) {
     <details className="project">
       <summary>
         <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
-        <span className="project-title">
+        <div className="project-title">
           <h3>{project.name}</h3>
           <span className="project-tagline">{project.tagline}</span>
-        </span>
+        </div>
         <span className="project-stack">{project.stackTag}</span>
         <span className="project-marker" aria-hidden="true">→</span>
       </summary>
@@ -30,13 +30,15 @@ export default function ProjectItem({ project, index }: ProjectItemProps) {
         {project.private ? (
           <p className="project-private">Industry work. Private codebase.</p>
         ) : null}
-        <p className="project-links">
-          {project.links.map((link) => (
-            <ExternalLink key={link.href} href={link.href}>
-              {link.label}
-            </ExternalLink>
-          ))}
-        </p>
+        {project.links.length > 0 ? (
+          <p className="project-links">
+            {project.links.map((link) => (
+              <ExternalLink key={link.href} href={link.href}>
+                {link.label}
+              </ExternalLink>
+            ))}
+          </p>
+        ) : null}
       </div>
     </details>
   );
