@@ -1,67 +1,18 @@
-# Portfolio
+# Hi, I'm Paul
 
-A one-page, text-first portfolio for Paul Chukwuemeka. It shows mobile and web
-work to recruiters: six projects open in place, and a printable resume lives at
-`/resume`. The site is static, so it has no server runtime, database or contact
-form.
+I'm a mobile and web engineer in Lagos, Nigeria. I build apps with Flutter and
+React Native, and the web products and admin tools behind them with Next.js,
+React and TypeScript.
 
-## Run it locally
+This repository is the source for my portfolio. It is a small, text-first site
+where the work does the talking: six projects I have shipped, a short about, and
+a resume you can read or download.
 
-Requires Node 20 or later.
+I care about products that ship, stay fast on a slow connection, and hold up
+when real people use them.
 
-```bash
-npm install
-npm run dev
-```
+If you are hiring for mobile or web work, email me at
+[paulchukwuemeka22@gmail.com](mailto:paulchukwuemeka22@gmail.com). You can also
+find me on [GitHub](https://github.com/Paul-Chukwuemeka).
 
-Open <http://localhost:3000>.
-
-## Check it
-
-```bash
-npm run typecheck # TypeScript
-npm run build     # static export into out/
-```
-
-## Change the content
-
-All words live in two files:
-
-- `src/content/site.ts` holds the name, contact details, introduction, skills,
-  experience and education.
-- `src/content/projects.ts` holds the six projects in display order.
-
-To add a project, append an object to `projects`. Give it a `slug`, `name`,
-`tagline`, `stackTag`, `summary`, at least two `decisions`, a `stack` string and
-a `links` list. Set `private: true` and leave `links` empty for work that cannot
-be linked. Remove a project by deleting its object. Check the links by hand
-after any content change.
-
-The resume page reads from the same two files. Update them once and both pages
-change.
-
-## Design rules
-
-- Monospace system font, warm off-white paper, dark ink and one green accent.
-  Dark mode follows the operating system setting.
-- Header, main and footer share a centered 800px container with 24px side
-  padding, 16px on small screens.
-- Body text is 19px with a 1.7 line height. Section labels never fall below
-  13px, and project rows are at least 56px tall.
-- No images, no web fonts and no client-side state library. Hover transitions
-  are disabled when the OS asks for reduced motion.
-- Project rows use native `details` and `summary`, so they work by keyboard.
-  The arrow and hover tint make the rows look interactive.
-
-## Deploy to Vercel
-
-1. Import `https://github.com/Paul-Chukwuemeka/Portfolio` into Vercel.
-2. Leave the root directory empty. The site files are at the top level of this
-   repository.
-3. Use the Next.js framework preset. The build command is `npm run build` and
-   the output directory is `out`.
-4. Deploy. Add a custom domain later if wanted; metadata does not set a
-   canonical URL until then.
-
-The older site at `maskeddev.vercel.app` can stay online until the new
-deployment is checked.
+Thanks for stopping by.
