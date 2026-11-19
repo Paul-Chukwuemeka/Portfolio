@@ -3,7 +3,15 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Paul Chukwuemeka',
+  title: 'Paul Chukwuemeka · Mobile and web engineer',
+  description:
+    'Portfolio of Paul Chukwuemeka, a mobile and web engineer in Lagos. Flutter, React Native, Next.js and TypeScript work, with live products and source.',
+  openGraph: {
+    title: 'Paul Chukwuemeka · Mobile and web engineer',
+    description:
+      'Portfolio of Paul Chukwuemeka, a mobile and web engineer in Lagos. Flutter, React Native, Next.js and TypeScript work, with live products and source.',
+  },
+  icons: { icon: '/favicon.svg' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
