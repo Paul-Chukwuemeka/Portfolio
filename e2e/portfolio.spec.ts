@@ -47,12 +47,12 @@ test('uses readable type sizes', async ({ page }) => {
       dates: size('.entry-dates'),
     };
   });
-  expect(sizes.body).toBeGreaterThanOrEqual(15);
-  expect(sizes.label).toBeGreaterThanOrEqual(12);
-  expect(sizes.title).toBeGreaterThanOrEqual(16);
-  expect(sizes.description).toBeGreaterThanOrEqual(14);
-  expect(sizes.tag).toBeGreaterThanOrEqual(12);
-  expect(sizes.dates).toBeGreaterThanOrEqual(12);
+  expect(sizes.body).toBeGreaterThanOrEqual(19);
+  expect(sizes.label).toBeGreaterThanOrEqual(13);
+  expect(sizes.title).toBeGreaterThanOrEqual(18);
+  expect(sizes.description).toBeGreaterThanOrEqual(16);
+  expect(sizes.tag).toBeGreaterThanOrEqual(14);
+  expect(sizes.dates).toBeGreaterThanOrEqual(13);
 });
 
 test('shows the availability pill and a clear row affordance', async ({ page }) => {
@@ -64,13 +64,18 @@ test('shows the availability pill and a clear row affordance', async ({ page }) 
   expect(await page.locator('.project-marker').first().textContent()).toMatch(/[→↗]/);
 });
 
-test('keeps the header nav on one row', async ({ page }) => {
+test('keeps the header nav on one row at the right', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const tops = await page
     .locator('.site-header nav a')
     .evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
+  const boxes = await page.evaluate(() => ({
+    header: document.querySelector('.site-header')!.getBoundingClientRect(),
+    nav: document.querySelector('.site-header nav')!.getBoundingClientRect(),
+  }));
+  expect(boxes.nav.left).toBeGreaterThan(boxes.header.left + boxes.header.width / 2);
 });
 
 test('lays out skills in two columns on desktop', async ({ page }) => {

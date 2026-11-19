@@ -51,8 +51,8 @@ change.
   Dark mode follows the operating system setting.
 - Header, main and footer share a centered 800px container with 24px side
   padding, 16px on small screens.
-- Body text is 16px with a 1.65 line height. Section labels never fall below
-  12px, and project rows are at least 56px tall.
+- Body text is 19px with a 1.7 line height. Section labels never fall below
+  13px, and project rows are at least 56px tall.
 - No images, no web fonts and no client-side state library. Hover transitions
   are disabled when the OS asks for reduced motion.
 - Project rows use native `details` and `summary`, so they work by keyboard.
