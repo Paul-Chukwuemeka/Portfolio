@@ -55,8 +55,9 @@ change.
 
 ## Deploy to Vercel
 
-1. Import this repository into Vercel.
-2. Set the root directory to `portfolio`.
+1. Import `https://github.com/Paul-Chukwuemeka/Portfolio` into Vercel.
+2. Leave the root directory empty. The site files are at the top level of this
+   repository.
 3. Use the Next.js framework preset. The build command is `npm run build` and
    the output directory is `out`.
 4. Deploy. Add a custom domain later if wanted; metadata does not set a
