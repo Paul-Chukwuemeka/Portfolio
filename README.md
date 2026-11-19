@@ -50,7 +50,7 @@ change.
 - Monospace system font, off-white paper and ink text. No accent colour.
 - No images, no web fonts, no animation and no client-side state library.
 - Project rows use native `details` and `summary`, so they work by keyboard.
-- The reading column sits at the left edge and wraps at 320px wide.
+- Content spans the full viewport width with side padding and wraps at 320px wide.
 
 ## Deploy to Vercel
 

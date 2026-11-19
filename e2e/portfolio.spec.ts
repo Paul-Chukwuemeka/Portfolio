@@ -21,6 +21,19 @@ test('keeps the reading column at the left edge on wide screens', async ({ page 
   expect(left).toBeLessThan(60);
 });
 
+test('uses the full viewport width on wide screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const widths = await page.evaluate(() => ({
+    header: document.querySelector('.site-header')!.getBoundingClientRect().width,
+    intro: document.querySelector('.intro')!.getBoundingClientRect().width,
+    footer: document.querySelector('.site-footer')!.getBoundingClientRect().width,
+  }));
+  expect(widths.header).toBeGreaterThan(1300);
+  expect(widths.intro).toBeGreaterThan(1300);
+  expect(widths.footer).toBeGreaterThan(1300);
+});
+
 test('six project rows are present and closed', async ({ page }) => {
   await page.goto('/');
   const details = page.locator('details');

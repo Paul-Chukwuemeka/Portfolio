@@ -70,7 +70,7 @@ a:hover {
 .site-header,
 .page,
 .site-footer {
-  max-width: 72ch;
+  width: 100%;
   margin-left: 0;
   margin-right: 0;
   padding-left: 20px;
@@ -252,7 +252,6 @@ details[open] .project-marker::before {
 }
 
 .project-body {
-  max-width: 62ch;
   padding: 0 0 22px 2.75rem;
 }
 
