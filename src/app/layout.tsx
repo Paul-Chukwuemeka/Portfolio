@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import LoadingScreen from '../components/LoadingScreen';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -18,13 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <LoadingScreen />
-        <noscript>
-          <style>{'.loading-screen { display: none !important; }'}</style>
-        </noscript>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
